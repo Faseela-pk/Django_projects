@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if edit_employee %}Edit Employee{% else %}Add Employee{% endif %}</title>
+</head>
+<body>
+    <h1>{% if edit_employee %}Edit Employee{% else %}Add Employee{% endif %}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        Emp ID: <input type="text" name="emp_id" value="{% if edit_employee %}{{ employee.emp_id }}{% endif %}" required><br>
+        Name: <input type="text" name="name" value="{% if edit_employee %}{{ employee.name }}{% endif %}" required><br>
+        Department: <input type="text" name="department" value="{% if edit_employee %}{{ employee.department }}{% endif %}" required><br>
+        Salary: <input type="number" name="salary" step="0.01" value="{% if edit_employee %}{{ employee.salary }}{% endif %}" required><br>
+        Joining Date: <input type="date" name="joining_date" value="{% if edit_employee %}{{ employee.joining_date }}{% endif %}" required><br>
+        <button type="submit">{% if edit_employee %}Update{% else %}Add{% endif %}</button>
+    </form>
+    <a href="{% url 'list_emp' %}">Back to Employee List</a>
+</body>
+</html>

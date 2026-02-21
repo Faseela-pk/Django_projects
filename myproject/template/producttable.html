@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product List</title>
+</head>
+<body>
+    <h1>Products List</h1>
+    <a href="{% url 'createproduct' %}">Add New Product</a>
+    <br><br>
+    <table border="1">
+        <tr>
+            <th>ID</th><th>Name</th><th>Description</th><th>Price</th><th>Stock</th><th>Actions</th>
+        </tr>
+        {% for prod in data1 %}
+        <tr>
+            <td>{{ prod.id }}</td>
+            <td>{{ prod.name }}</td>
+            <td>{{ prod.description }}</td>
+            <td>{{ prod.price }}</td>
+            <td>{{ prod.stock }}</td>
+            <td>
+                <a href="{% url 'updateproduct' prod.id %}">Edit</a> |
+                <a href="{% url 'deleteproduct' prod.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
